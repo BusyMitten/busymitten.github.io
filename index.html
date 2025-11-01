@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HopeChat - 文件传输与在线聊天</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fa fa-comments"></i>
+        <h1>HopeChat</h1>
+      </div>
+      <div class="header-controls">
+        <button id="theme-toggle" class="control-btn">
+          <i class="fa fa-moon-o"></i>
+        </button>
+        <button id="help-btn" class="control-btn">
+          <i class="fa fa-question-circle"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main-content container">
+    <!-- 连接面板 -->
+    <section id="connection-panel" class="panel">
+      <h2><i class="fa fa-link"></i> 建立连接</h2>
+      <div class="connection-options">
+        <div class="option-card">
+          <h3>创建连接</h3>
+          <p>生成一个512位连接代码，让其他人加入</p>
+          <button id="create-connection" class="btn primary-btn">
+            <i class="fa fa-plus-circle"></i> 生成连接代码
+          </button>
+        </div>
+        <div class="option-card">
+          <h3>加入连接</h3>
+          <p>输入512位连接代码加入现有会话</p>
+          <div class="join-form">
+            <input type="text" id="connection-code" placeholder="输入连接代码">
+            <button id="join-connection" class="btn secondary-btn">
+              <i class="fa fa-sign-in"></i> 加入
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="connection-info" class="connection-info hidden">
+        <p>你的连接代码: <span id="offer-code" class="code-display"></span></p>
+        <button id="copy-code" class="btn text-btn">
+          <i class="fa fa-copy"></i> 复制代码
+        </button>
+        <p class="connection-status">等待对方连接...</p>
+      </div>
+    </section>
+
+    <!-- 聊天和文件传输区域 -->
+    <section id="chat-section" class="panel hidden">
+      <div class="chat-header">
+        <h2><i class="fa fa-comments"></i> 聊天窗口</h2>
+        <div class="connection-status online">
+          <i class="fa fa-circle"></i> 已连接
+        </div>
+      </div>
+      
+      <div id="chat-messages" class="chat-messages"></div>
+      
+      <div class="chat-input-area">
+        <div class="file-upload">
+          <label for="file-upload">
+            <i class="fa fa-paperclip"></i>
+          </label>
+          <input type="file" id="file-upload" multiple>
+        </div>
+        <input type="text" id="message-input" placeholder="输入消息...">
+        <button id="send-message" class="btn primary-btn">
+          <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 文件传输区域 -->
+    <section id="file-transfer-section" class="panel hidden">
+      <h2><i class="fa fa-file-transfer-o"></i> 文件传输</h2>
+      <div id="file-transfers" class="file-transfers">
+        <!-- 文件传输项目将在这里动态添加 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 帮助模态框 -->
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>HopeChat 使用帮助</h2>
+      <div class="help-content">
+        <h3>如何建立连接?</h3>
+        <p>1. 一方点击"生成连接代码"创建连接</p>
+        <p>2. 将生成的512位代码分享给对方</p>
+        <p>3. 对方输入代码并点击"加入"</p>
+        <p>4. 连接建立后即可开始聊天和传输文件</p>
+        
+        <h3>如何传输文件?</h3>
+        <p>1. 点击消息输入框左侧的回形针图标</p>
+        <p>2. 选择要发送的文件</p>
+        <p>3. 文件将自动开始传输</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
